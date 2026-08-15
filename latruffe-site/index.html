@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Truffe Doceria Artesanal — Cardápio</title>
+<meta name="description" content="Cardápio digital da La Truffe Doceria Artesanal. Monte seu pedido e finalize direto pelo WhatsApp.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ SPLASH ============ -->
+  <section id="view-splash" class="view active">
+    <div class="splash-inner">
+      <img class="splash-logo" src="assets/logo.png" alt="La Truffe Doceria Artesanal">
+      <p class="splash-tagline">doces artesanais feitos com carinho</p>
+      <button class="btn btn-primary btn-lg" id="btn-ver-cardapio">Ver cardápio</button>
+      <p class="splash-address">R. São José, 74 – LJ 03, Monte Alegre, RN</p>
+    </div>
+  </section>
+
+  <!-- ============ HEADER (all other views) ============ -->
+  <header id="app-header" class="app-header">
+    <button class="icon-btn" id="btn-back" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="header-title">
+      <img src="assets/logo.png" class="header-logo-mark" alt="">
+      <span>La Truffe</span>
+    </div>
+    <span class="header-spacer"></span>
+  </header>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section id="view-categories" class="view">
+    <div class="view-inner">
+      <h1 class="page-title">Cardápio</h1>
+      <p class="page-subtitle">Escolha uma categoria para começar</p>
+      <div class="category-grid" id="category-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ITEMS (by category) ============ -->
+  <section id="view-items" class="view">
+    <div class="view-inner">
+      <h1 class="page-title" id="items-title">Categoria</h1>
+      <p class="page-subtitle" id="items-subtitle"></p>
+      <div class="item-list" id="item-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ ITEM DETAIL ============ -->
+  <section id="view-detail" class="view">
+    <div class="view-inner" id="detail-content"></div>
+  </section>
+
+  <!-- ============ CART ============ -->
+  <section id="view-cart" class="view">
+    <div class="view-inner">
+      <h1 class="page-title">Seu carrinho</h1>
+      <div id="cart-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ CHECKOUT ============ -->
+  <section id="view-checkout" class="view">
+    <div class="view-inner">
+      <h1 class="page-title">Finalizar pedido</h1>
+      <p class="page-subtitle">Só mais alguns dados e enviamos seu pedido pelo WhatsApp</p>
+      <form id="checkout-form" novalidate>
+
+        <label class="field-label" for="input-nome">Nome</label>
+        <input class="field-input" type="text" id="input-nome" name="nome" placeholder="Como podemos te chamar?" required>
+
+        <span class="field-label">Forma de pagamento</span>
+        <div class="segmented" id="group-pagamento">
+          <label class="segmented-option"><input type="radio" name="pagamento" value="Pix" required><span>Pix</span></label>
+          <label class="segmented-option"><input type="radio" name="pagamento" value="Dinheiro"><span>Dinheiro</span></label>
+          <label class="segmented-option"><input type="radio" name="pagamento" value="Cartão"><span>Cartão</span></label>
+        </div>
+
+        <span class="field-label">Retirada ou entrega</span>
+        <div class="segmented" id="group-entrega">
+          <label class="segmented-option"><input type="radio" name="entrega" value="Retirada na loja" required><span>Retirar na loja</span></label>
+          <label class="segmented-option"><input type="radio" name="entrega" value="Entrega"><span>Entrega</span></label>
+        </div>
+
+        <div id="wrap-endereco" class="field-wrap hidden">
+          <label class="field-label" for="input-endereco">Endereço de entrega</label>
+          <input class="field-input" type="text" id="input-endereco" name="endereco" placeholder="Rua, número, bairro">
+        </div>
+
+        <label class="field-label" for="input-obs">Observações <span class="field-optional">(opcional)</span></label>
+        <textarea class="field-input field-textarea" id="input-obs" name="obs" placeholder="Alguma preferência ou detalhe do pedido?"></textarea>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full">Revisar pedido</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ CONFIRM ============ -->
+  <section id="view-confirm" class="view">
+    <div class="view-inner">
+      <h1 class="page-title">Confira seu pedido</h1>
+      <p class="page-subtitle">Revise tudo antes de enviar pelo WhatsApp</p>
+      <div id="confirm-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ FLOATING CART ============ -->
+  <button id="floating-cart" class="floating-cart hidden" aria-label="Abrir carrinho">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span class="cart-badge" id="cart-badge">0</span>
+  </button>
+
+  <div id="toast" class="toast"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
