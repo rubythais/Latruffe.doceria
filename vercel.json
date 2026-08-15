@@ -1,0 +1,11 @@
+{
+  "buildCommand": "echo 'Static build'",
+  "outputDirectory": "latruffe-site",
+  "public": true,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
