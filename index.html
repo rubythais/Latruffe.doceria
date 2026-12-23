@@ -1,131 +1,194 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La Truffe Doceria Artesanal — Cardápio</title>
-<meta name="description" content="Cardápio digital da La Truffe Doceria Artesanal. Monte seu pedido e finalize direto pelo WhatsApp.">
+<meta charset="utf-8">
+<title>La Truffe Doceria Artesanal</title>
+<meta name="claude:search" content="Site da La Truffe Doceria Artesanal, confeitaria e cafeteria em Monte Alegre, RN. Página de apresentação com uma trufa que abre e um brigadeiro que rola conforme o scroll, vitrine de fotos, mascote ilustrado do dono, e uma página de pedidos com cardápio, carrinho e envio pelo WhatsApp. Verde pistache, chocolate e cores de sabores. Site de doceria, cardápio digital, landing page interativa.">
+<meta name="description" content="Doceria e cafeteria artesanal em Monte Alegre, RN. Conheça a casa e monte seu pedido pelo WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
+<body data-pagina="inicio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<div id="app">
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="La Truffe, página inicial"><img src="assets/logo.webp" alt="" width="92" height="68"></a>
+  <nav aria-label="Principal">
+    <a href="#inicio" data-nav="inicio">A doceria</a>
+    <a href="#pedidos" data-nav="pedidos">Fazer pedido <span class="selo" id="selo" hidden></span></a>
+  </nav>
+</header>
 
-  <!-- ============ SPLASH ============ -->
-  <section id="view-splash" class="view active">
-    <div class="splash-inner">
-      <img class="splash-logo" src="assets/logo.png" alt="La Truffe Doceria Artesanal">
-      <p class="splash-tagline">doces artesanais feitos com carinho</p>
-      <button class="btn btn-primary btn-lg" id="btn-ver-cardapio">Ver cardápio</button>
-      <p class="splash-address">R. São José, 74 – LJ 03, Monte Alegre, RN</p>
+<div class="cortina" id="cortina" aria-hidden="true"></div>
+
+<main id="conteudo">
+
+<!-- ==================== PÁGINA 1: A DOCERIA ==================== -->
+<div id="pag-inicio" class="pagina">
+
+  <!-- camadas fixas: cor de fundo, letras gigantes, calda e os doces em 3D -->
+  <div class="fundo" id="fundo" aria-hidden="true">
+    <div class="letras" id="letras"><span id="l-la">LA</span> <span id="l-truffe">TRUFFE</span></div>
+    <div class="letreiro" id="letreiro">feito à mão, granulado por granulado</div>
+    <div class="calda" id="calda">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMin slice"><path d="M0 0H1440V70C1425 70 1420 120 1392 120S1360 66 1330 66 1300 190 1262 190 1226 80 1190 80 1160 128 1130 128 1098 60 1060 60 1022 244 976 244 936 74 896 74 868 150 838 150 808 70 768 70 738 112 708 112 676 58 640 58 604 214 560 214 520 76 482 76 452 140 420 140 392 64 352 64 318 256 272 256 232 80 196 80 166 134 134 134 104 62 72 62 40 104 0 104Z"/></svg>
     </div>
-  </section>
+  </div>
+  <canvas id="palco3d" aria-hidden="true"></canvas>
 
-  <!-- ============ HEADER (all other views) ============ -->
-  <header id="app-header" class="app-header">
-    <button class="icon-btn" id="btn-back" aria-label="Voltar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <div class="header-title">
-      <img src="assets/logo.png" class="header-logo-mark" alt="">
-      <span>La Truffe</span>
-    </div>
-    <span class="header-spacer"></span>
-  </header>
-
-  <!-- ============ CATEGORIES ============ -->
-  <section id="view-categories" class="view">
-    <div class="view-inner">
-      <h1 class="page-title">Cardápio</h1>
-      <p class="page-subtitle">Escolha uma categoria para começar</p>
-      <div class="category-grid" id="category-grid"></div>
-    </div>
-  </section>
-
-  <!-- ============ ITEMS (by category) ============ -->
-  <section id="view-items" class="view">
-    <div class="view-inner">
-      <h1 class="page-title" id="items-title">Categoria</h1>
-      <p class="page-subtitle" id="items-subtitle"></p>
-      <div class="item-list" id="item-list"></div>
-    </div>
-  </section>
-
-  <!-- ============ ITEM DETAIL ============ -->
-  <section id="view-detail" class="view">
-    <div class="view-inner" id="detail-content"></div>
-  </section>
-
-  <!-- ============ CART ============ -->
-  <section id="view-cart" class="view">
-    <div class="view-inner">
-      <h1 class="page-title">Seu carrinho</h1>
-      <div id="cart-content"></div>
-    </div>
-  </section>
-
-  <!-- ============ CHECKOUT ============ -->
-  <section id="view-checkout" class="view">
-    <div class="view-inner">
-      <h1 class="page-title">Finalizar pedido</h1>
-      <p class="page-subtitle">Só mais alguns dados e enviamos seu pedido pelo WhatsApp</p>
-      <form id="checkout-form" novalidate>
-
-        <label class="field-label" for="input-nome">Nome</label>
-        <input class="field-input" type="text" id="input-nome" name="nome" placeholder="Como podemos te chamar?" required>
-
-        <span class="field-label">Forma de pagamento</span>
-        <div class="segmented" id="group-pagamento">
-          <label class="segmented-option"><input type="radio" name="pagamento" value="Pix" required><span>Pix</span></label>
-          <label class="segmented-option"><input type="radio" name="pagamento" value="Dinheiro"><span>Dinheiro</span></label>
-          <label class="segmented-option"><input type="radio" name="pagamento" value="Cartão"><span>Cartão</span></label>
+  <div class="frente">
+    <section class="cena" id="abertura">
+      <div class="quadro">
+        <h1 class="so-leitor">La Truffe Doceria Artesanal</h1>
+        <div class="abre-pe">
+          <p class="lead">Doceria e cafeteria artesanal em Monte&nbsp;Alegre, Rio Grande do Norte.</p>
+          <div class="acoes">
+            <a class="botao claro" href="#pedidos">Fazer pedido</a>
+            <button class="botao vazado" type="button" data-ir="corte">Conhecer a casa</button>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <span class="field-label">Retirada ou entrega</span>
-        <div class="segmented" id="group-entrega">
-          <label class="segmented-option"><input type="radio" name="entrega" value="Retirada na loja" required><span>Retirar na loja</span></label>
-          <label class="segmented-option"><input type="radio" name="entrega" value="Entrega"><span>Entrega</span></label>
+    <section class="cena" id="corte">
+      <div class="quadro">
+        <h2 class="titulo" id="corte-tit">Por dentro da trufa</h2>
+        <ul class="etiquetas" id="etiquetas">
+          <li><b>Fio de chocolate branco</b><span>Riscado por cima, um a um.</span></li>
+          <li><b>Ganache cremoso</b><span>O coração macio da trufa.</span></li>
+          <li><b>Casca de chocolate belga</b><span>Fina, para quebrar na mordida.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cena" id="rolar">
+      <div class="quadro">
+        <h2 class="so-leitor">Feito à mão, granulado por granulado</h2>
+        <p class="contador"><b id="conta">0</b><span>granulados neste brigadeiro. Role para baixo e continue enrolando.</span></p>
+      </div>
+    </section>
+
+    <section class="cena" id="vitrine">
+      <div class="quadro">
+        <h2 class="so-leitor">Vitrine</h2>
+        <div class="fotos" id="fotos"></div>
+        <div class="sabores" id="sabores"></div>
+        <div class="pontos" id="pontos" role="group" aria-label="Escolher categoria da vitrine"></div>
+      </div>
+    </section>
+
+    <section class="cena" id="historia">
+      <div class="quadro">
+        <div class="retrato">
+          <div class="dono" id="dono">
+            <img src="assets/mascote.webp" alt="Mascote da La Truffe: o dono da doceria de dólmã branca com a logo no peito, chapéu de confeiteiro e uma bandeja de brigadeiros" width="1192" height="1568">
+            <img class="cai" id="cai-bandeja" src="assets/brigadeiro.webp" alt="">
+          </div>
+          <div class="balcao"></div>
+          <img class="solto s1" src="assets/brigadeiro.webp" alt="">
+          <img class="solto s2" src="assets/brigadeiro.webp" alt="">
         </div>
-
-        <div id="wrap-endereco" class="field-wrap hidden">
-          <label class="field-label" for="input-endereco">Endereço de entrega</label>
-          <input class="field-input" type="text" id="input-endereco" name="endereco" placeholder="Rua, número, bairro">
+        <div class="conto" id="conto">
+          <h2 class="titulo">Quem faz</h2>
+          <p class="fala" id="fala">Tudo começou na cozinha de casa, com uma panela, uma colher de pau e a família esperando para raspar o fundo. As encomendas dos vizinhos viraram encomendas da cidade. Hoje a cozinha é maior, mas o doce ainda é mexido, enrolado e finalizado à mão, em Monte Alegre.</p>
+          <p class="aviso">História de exemplo, para trocar pela verdadeira.</p>
         </div>
+      </div>
+    </section>
 
-        <label class="field-label" for="input-obs">Observações <span class="field-optional">(opcional)</span></label>
-        <textarea class="field-input field-textarea" id="input-obs" name="obs" placeholder="Alguma preferência ou detalhe do pedido?"></textarea>
-
-        <button type="submit" class="btn btn-primary btn-lg btn-full">Revisar pedido</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============ CONFIRM ============ -->
-  <section id="view-confirm" class="view">
-    <div class="view-inner">
-      <h1 class="page-title">Confira seu pedido</h1>
-      <p class="page-subtitle">Revise tudo antes de enviar pelo WhatsApp</p>
-      <div id="confirm-content"></div>
-    </div>
-  </section>
-
-  <!-- ============ FLOATING CART ============ -->
-  <button id="floating-cart" class="floating-cart hidden" aria-label="Abrir carrinho">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    <span class="cart-badge" id="cart-badge">0</span>
-  </button>
-
-  <div id="toast" class="toast"></div>
-
+    <section id="casa">
+      <div class="faixa" aria-hidden="true"><div id="faixa-a">tortas brigadeiros bolos trufas café tortas brigadeiros bolos trufas café</div><div id="faixa-b">salão delivery encomendas natal salão delivery encomendas natal</div></div>
+      <div class="miolo">
+        <h2 class="titulo">Na loja ou na sua casa</h2>
+        <ul class="servicos" id="servicos">
+          <li><h3>Salão climatizado</h3><p>Mesas para comer a fatia na hora, no fresquinho.</p><img src="assets/fotos/salao.webp" alt="" loading="lazy"></li>
+          <li><h3>Cafeteria</h3><p>Café para acompanhar a torta ou só uma trufa.</p><img src="assets/fotos/cafeteria.webp" alt="" loading="lazy"></li>
+          <li><h3>Encomendas</h3><p>Bolos inteiros, docinhos de festa e sobremesas de época, como as de Natal.</p><img src="assets/fotos/encomendas.webp" alt="" loading="lazy"></li>
+          <li><h3>Delivery</h3><p>Peça por aqui ou pelo Instagram e receba em casa.</p><img src="assets/fotos/delivery.webp" alt="" loading="lazy"></li>
+        </ul>
+        <div class="visita">
+          <div class="nota"><b>5,0</b><span>nota média em 15 avaliações</span></div>
+          <address>
+            <h3>Onde fica</h3>
+            <p>R. São José, 74, LJ 03<br>Monte Alegre, RN<br>59182-000</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=La+Truffe+Doceria+Artesanal+R.+S%C3%A3o+Jos%C3%A9+74+Monte+Alegre+RN" target="_blank" rel="noopener">Abrir no mapa</a>
+          </address>
+          <div>
+            <h3>Fale com a gente</h3>
+            <p>(84) 99122-5789<br>Confirme o horário antes de vir.</p>
+            <a href="https://wa.me/5584991225789" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          </div>
+          <div>
+            <h3>Pagamento</h3>
+            <p>Crédito, débito e aproximação.</p>
+            <a href="https://www.instagram.com/latruffes/" target="_blank" rel="noopener">Ver o Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="final">
+        <p>Já escolheu o seu?</p>
+        <a class="botao claro grande" href="#pedidos">Fazer pedido</a>
+        <img src="assets/logo.webp" alt="La Truffe Doceria Artesanal" width="280" height="208" loading="lazy">
+        <small>Site de demonstração. Preços e história são exemplos. Fotos ilustrativas do Unsplash.</small>
+      </div>
+    </section>
+  </div>
 </div>
 
-<script src="script.js"></script>
+<!-- ==================== PÁGINA 2: PEDIDOS ==================== -->
+<div id="pag-pedidos" class="pagina" hidden>
+  <div class="ped-topo">
+    <h1 class="titulo">Monte sua caixa</h1>
+    <p>Escolha os doces e envie o pedido pronto pelo WhatsApp da loja. Preços e fotos de exemplo.</p>
+  </div>
+  <nav class="abas" id="abas" aria-label="Categorias"></nav>
+  <div class="ped-corpo">
+    <div id="cardapio"></div>
+    <aside class="comanda" id="comanda" aria-label="Seu pedido" data-lenis-prevent>
+      <div class="com-cab"><h2 tabindex="-1" id="com-tit">Seu pedido</h2><button type="button" class="fechar" id="fechar">Fechar</button></div>
+      <div id="linhas" aria-live="polite"></div>
+      <form id="form" novalidate hidden>
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="name" aria-describedby="e-nome">
+        <p class="erro" id="e-nome"></p>
+        <fieldset id="f-entrega"><legend>Como prefere receber?</legend>
+          <label><input type="radio" name="entrega" id="ent-ret" value="Retirada na loja"><span>Retirar na loja</span></label>
+          <label><input type="radio" name="entrega" id="ent-ent" value="Entrega"><span>Entrega</span></label>
+        </fieldset>
+        <p class="erro" id="e-entrega"></p>
+        <div id="cx-end" hidden>
+          <label for="endereco">Endereço de entrega</label>
+          <input id="endereco" name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro" aria-describedby="e-endereco">
+          <p class="erro" id="e-endereco"></p>
+        </div>
+        <fieldset id="f-pagamento"><legend>Forma de pagamento</legend>
+          <label><input type="radio" name="pagamento" id="pg-pix" value="Pix"><span>Pix</span></label>
+          <label><input type="radio" name="pagamento" id="pg-car" value="Cartão"><span>Cartão</span></label>
+          <label><input type="radio" name="pagamento" id="pg-din" value="Dinheiro"><span>Dinheiro</span></label>
+        </fieldset>
+        <p class="erro" id="e-pagamento"></p>
+        <label for="obs">Observações (opcional)</label>
+        <textarea id="obs" name="obs" rows="2"></textarea>
+        <a class="botao verde grande" id="enviar" href="https://wa.me/5584991225789" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        <p class="depois" id="depois" hidden>Confira a mensagem no WhatsApp e toque em enviar por lá. <button type="button" id="novo">Começar outro pedido</button></p>
+      </form>
+    </aside>
+  </div>
+  <button type="button" class="barra" id="barra" hidden></button>
+</div>
+</main>
+
+<div class="recado" id="recado" role="status"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/cardapio.js"></script>
+<script src="js/doces.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/pedidos.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
